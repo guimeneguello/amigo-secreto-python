@@ -75,9 +75,10 @@ def main():
     with smtplib.SMTP(smtp_host, smtp_port) as server:
         server.starttls()
         server.login(smtp_user, smtp_password)
+        print("Conectado ao servidor SMTP. Enviando e-mails...")
         for giver, receiver in pares.items():
             server.send_message(message(giver, receiver, planilha))
-            print(f"E-mail enviado para {giver}.")
+    print("Todos os e-mails foram enviados com sucesso.")
 
 if __name__ == "__main__":
     main()
